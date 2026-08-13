@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 DDOS 7 LAYER — SAKHAOS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0a1a;
+            color: #00ff99;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .box {
+            background: #12122a;
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid #ff0044;
+            box-shadow: 0 0 60px #ff004466;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+        }
+        h2 {
+            color: #ff0044;
+            text-shadow: 0 0 30px #ff004488;
+            font-size: 28px;
+        }
+        .sub {
+            color: #ff6666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 15px;
+            color: #ff8888;
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            background: #1a1a3a;
+            color: #00ff99;
+            border: 1px solid #ff0044;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: monospace;
+        }
+        button {
+            background: #ff0044;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 25px;
+            text-shadow: 0 0 20px #ff004488;
+        }
+        button:hover {
+            background: #cc0033;
+            box-shadow: 0 0 50px #ff004488;
+            transform: scale(1.02);
+        }
+        button.stop {
+            background: #ffcc00;
+            color: #000;
+        }
+        button.stop:hover {
+            background: #ffaa00;
+        }
+        .log {
+            margin-top: 20px;
+            background: #0a0a1a;
+            padding: 15px;
+            border-radius: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 12px;
+            text-align: left;
+            border: 1px solid #ff004444;
+            color: #ff8888;
+        }
+        .log span {
+            display: block;
+            padding: 3px 0;
+            border-bottom: 1px solid #ff004422;
+        }
+        .footer {
+            margin-top: 15px;
+            font-size: 11px;
+            color: #ff004466;
+        }
+        .status-bar {
+            margin: 10px 0;
+            padding: 10px;
+            background: #1a1a3a;
+            border-radius: 8px;
+            border: 1px solid #ff0044;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>🔥 DDOS 7 LAYER</h2>
+        <div class="sub">⚡ SAKHAOS — SHINRA TENSEI ⚡</div>
+
+        <div class="status-bar" id="statusBar">⚡ Siap menyerang</div>
+
+        <label>🎯 Target URL</label>
+        <input type="text" id="target" placeholder="https://target.com" value="https://example.com">
+
+        <label>⚙️ Jumlah Request per Layer</label>
+        <input type="number" id="jumlah" placeholder="1000" value="1000">
+
+        <label>🧵 Thread per Layer (Max 100)</label>
+        <select id="thread">
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="75">75</option>
+            <option value="100" selected>100</option>
+        </select>
+
+        <button onclick="startAttack()">💀 SERANG 7 LAYER!</button>
+        <button class="stop" onclick="stopAttack()">⛔ HENTIKAN</button>
+
+        <div class="log" id="log">⚡ Siap menghancurkan target...</div>
+        <div class="footer">🔥 7 LAYER — TANPA AMPUN 🔥</div>
+    </div>
+
+    <script>
+        let logInterval = null;
+
+        function log(msg, color = '#ff8888') {
+            const logDiv = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `<span style="color:${color}">[${time}] ${msg}</span>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        async function startAttack() {
+            const target = document.getElementById('target').value.trim();
+            const jumlah = parseInt(document.getElementById('jumlah').value);
+            const thread = parseInt(document.getElementById('thread').value);
+
+            if (!target) {
+                log('❌ Target tidak boleh kosong!', '#ff0044');
+                return;
+            }
+
+            if (!target.startsWith('http://') && !target.startsWith('https://')) {
+                log('❌ Target harus pakai http:// atau https://', '#ff0044');
+                return;
+            }
+
+            log(`🔥 Menyerang ${target} dengan 7 layer (${jumlah} request/layer, ${thread} thread)`, '#ffcc00');
+            document.getElementById('statusBar').innerHTML = '🔥 SERANGAN BERJALAN...';
+
+            try {
+                const res = await fetch('/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ target, jumlah, thread })
+                });
+                const data = await res.json();
+                if (data.status === 'success') {
+                    log('✅ Serangan dimulai!', '#00ff88');
+                    if (!logInterval) {
+                        logInterval = setInterval(fetchStatus, 1000);
+                    }
+                } else {
+                    log('❌ ' + data.message, '#ff0044');
+                }
+            } catch (e) {
+                log('❌ Error: ' + e.message, '#ff0044');
+            }
+        }
+
+        async function stopAttack() {
+            try {
+                await fetch('/stop', { method: 'POST' });
+                log('⛔ Serangan dihentikan!', '#ffcc00');
+                document.getElementById('statusBar').innerHTML = '⛔ DIHENTIKAN';
+                if (logInterval) {
+                    clearInterval(logInterval);
+                    logInterval = null;
+                }
+            } catch (e) {
+                log('❌ Gagal hentikan: ' + e.message, '#ff0044');
+            }
+        }
+
+        async function fetchStatus() {
+            try {
+                const res = await fetch('/status');
+                const data = await res.json();
+                if (!data.running) {
+                    document.getElementById('statusBar').innerHTML = '✅ SELESAI';
+                    if (logInterval) {
+                        clearInterval(logInterval);
+                        logInterval = null;
+                    }
+                    return;
+                }
+                document.getElementById('statusBar').innerHTML =
+                    `🔥 Layer ${data.layer}/7 | Sukses: ${data.success} | Gagal: ${data.failed} | Total: ${data.total}`;
+            } catch (e) {
+                // skip
+            }
+        }
+    </script>
+</body>
+</html>
